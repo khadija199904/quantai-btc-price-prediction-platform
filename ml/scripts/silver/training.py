@@ -50,7 +50,8 @@ def train_evaluate_models(train_data, test_data, assembler, target="target_close
 
     if best_model_fit:
        
-        save_path  = f"../saved_model/{best_model_name}_pipeline"
+        ML_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        save_path = os.path.join(ML_DIR, "saved_model", f"{best_model_name}_pipeline")
         best_model_fit.write().overwrite().save(save_path)
         print(f"\nMEILLEUR MODÈLE : {best_model_name} sauvegardé dans '{save_path}' avec RMSE {best_rmse:.2f}")
     

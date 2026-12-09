@@ -1,10 +1,10 @@
 from airflow.decorators import dag, task
 import pendulum
-from ml.scripts.bronze.data_injection import data_collection
-from ml.scripts.spark_session import spark
-from ml.scripts.silver.prepare_ml import prepare_ml_data
-from ml.scripts.silver.training import train_evaluate_models
-from ml.scripts.silver.clean_to_silver import clean_to_silver
+
+
+
+
+
 
 @dag(
   schedule=None,
@@ -17,8 +17,9 @@ def btc_dag():
     
     @task
     def data_injection_task():
-        
-        df = data_collection(spark)  
+        from ml.scripts.spark_session import spark
+        from ml.scripts.bronze.data_injection import data_collection
+        df = data_collection()  
         bronze_path = "data/bronze/binance_gold.parquet"
         df.write.mode("overwrite").parquet(bronze_path)
         return bronze_path
@@ -28,15 +29,17 @@ def btc_dag():
         """
         Lit la zone Bronze, transforme les données et sauvegarde en zone Silver.
         """
+        from ml.scripts.silver.clean_to_silver import clean_to_silver
         df_silver = clean_to_silver()
         path_silver = "data/silver/binance_silver.parquet"
         return path_silver
 
     @task
     def training_task(silver_path : str):
-        
-        
-        df = spark.read.json(silver_path)
+        from ml.scripts.spark_session import spark
+        from ml.scripts.silver.prepare_ml import prepare_ml_data
+        from ml.scripts.silver.training import train_evaluate_models
+        df = spark.read.parquet(silver_path)
 
         # Préparation et entraînement
         train_data, test_data, assembler = prepare_ml_data(df)

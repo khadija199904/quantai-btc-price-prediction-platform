@@ -1,0 +1,28 @@
+# Environnements et contrôle de version
+.venv
+venv
+.git
+.github
+
+# Secrets (injectés via env_file dans le compose, pas copiés dans l'image)
+.env
+
+# Données, logs et artefacts
+data
+logs
+*.log
+output.log
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Notebooks, tests et docs
+ml/nootbooks
+tests
+README.md
+
