@@ -78,7 +78,7 @@ Le projet est réalisé par une équipe de 3 experts :
    Créer un fichier `.env` avec vos accès API Binance et secrets JWT.
 3. **Lancer l'infrastructure** :
    ```bash
-   docker-compose up -d
+   docker compose up -d
    ```
 
 ---

@@ -1,0 +1,6 @@
+pyspark==3.5.1
+requests
+python-dotenv
+pandas
+pyarrow
+psycopg2-binary

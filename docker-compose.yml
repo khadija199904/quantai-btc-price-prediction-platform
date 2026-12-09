@@ -13,6 +13,9 @@ services:
   airflow_btc:
     build: .
     restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
     volumes: 
       - ./airflow/dags:/opt/airflow/dags
       - ./ml:/opt/airflow/ml
@@ -30,3 +33,30 @@ services:
       airflow users create --username admin --password admin --firstname Admin --lastname Admin --role Admin --email admin@example.com || true &&
       (airflow scheduler & airflow webserver)"
     
+    
+  backend:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    volumes:
+      - ./api:/app/api 
+      - ./ml:/app/ml
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+volumes:
+  pgdata:
