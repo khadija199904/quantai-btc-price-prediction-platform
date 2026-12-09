@@ -30,3 +30,8 @@ logs/
 *.log
 **/saved_model/
 **/saved_models/
+
+# Frontend (React / Vite)
+node_modules/
+frontend/dist/
+*.tsbuildinfo
