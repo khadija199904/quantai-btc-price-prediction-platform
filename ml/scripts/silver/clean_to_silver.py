@@ -99,7 +99,7 @@ def clean_to_silver():
         print("Note: Ensure PostgreSQL is running and credentials in .env are correct.")
     
     print("Transformation complete!")
-    spark.stop()
+
 
     return df_silver
 

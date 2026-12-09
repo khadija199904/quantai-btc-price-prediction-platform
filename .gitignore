@@ -1,7 +1,7 @@
 # Virtual Environments
 venv/
 .venv/
-env/
+
 
 
 # IDE and Project Specs
@@ -13,8 +13,6 @@ __pycache__/
 
 # Data and System
 data/
-.venv/
-__pycache__
 hadoop/
 spark/
 airflow/logs/
@@ -25,10 +23,15 @@ airflow/airflow.db
 Thumbs.db
 *.pyc
 
-.venv/
+
 logs/
 *.parquet
-*.pyc
-*.log
 *.pytest_cache
 *.log
+**/saved_model/
+**/saved_models/
+
+# Frontend (React / Vite)
+node_modules/
+frontend/dist/
+*.tsbuildinfo
