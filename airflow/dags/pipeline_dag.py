@@ -7,11 +7,12 @@ import pendulum
 
 
 @dag(
-  schedule=None,
-  start_date= pendulum.datetime(2026, 1, 20, tz="UTC"),
-  catchup = False,
-  tags=['crypto','btc']
-  ) 
+  schedule="@hourly",
+  start_date=pendulum.datetime(2026, 1, 20, tz="UTC"),
+  catchup=False,
+  max_active_runs=1,
+  tags=['crypto', 'btc']
+)
 
 def btc_dag():
     
