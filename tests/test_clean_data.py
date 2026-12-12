@@ -48,3 +48,17 @@ def test_clean_to_silver(spark,sample_data):
         expected_columns = ["returns", "MA_5", "MA_10", "taker_ratio", "target_close"]
         for col in expected_columns:
             assert col in df_result.columns
+
+def test_clean_to_silver(spark, sample_data):
+
+    with patch("ml.scripts.silver.clean_to_silver.os.path.exists", return_value=True), \
+         patch("pyspark.sql.DataFrameReader.parquet", return_value=sample_data), \
+         patch("pyspark.sql.DataFrameWriter.parquet"):
+
+        assert sample_data.schema["open_time_ts"].dataType.simpleString() == "timestamp"
+
+        df_result = clean_to_silver()
+        # Vérifier que les nouvelles colonnes existent
+        expected_columns = ["returns", "MA_5", "MA_10", "taker_ratio", "target_close"]
+        for col in expected_columns:
+            assert col in df_result.columns
