@@ -7,9 +7,10 @@ venv/
 # IDE and Project Specs
 .env
 .ipynb_checkpoints/
-__pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 
 # Data and System
 data/
@@ -26,8 +27,8 @@ Thumbs.db
 
 logs/
 *.parquet
-*.pytest_cache
 *.log
+output.log
 **/saved_model/
 **/saved_models/
 
